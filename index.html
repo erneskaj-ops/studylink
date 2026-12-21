@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#191d20">
+
+    <title>STUDYLINK | Оқу жоспары</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+
+<header>
+    <div class="bar">
+
+        <a class="brand" href="#home">
+            <img src="icons/icon-192.png" alt="">
+            STUDYLINK
+        </a>
+
+        <button id="menu"
+                aria-expanded="false"
+                aria-controls="nav">
+            ☰ Мәзір
+        </button>
+
+        <nav id="nav">
+            <a href="#home">Басты парақ</a>
+            <a href="#schedule">Күн тәртібі</a>
+            <a href="#grades">Үлгерім ведомосі</a>
+            <a href="#library">Оқу қоры</a>
+            <a href="#tasks">Тапсырма дәптері</a>
+        </nav>
+
+        <div class="account">
+
+            <span id="network" role="status"></span>
+
+            <span class="avatar">Б</span>
+
+            <span class="profile">
+                <b id="username">бека</b>
+                <small>д24к · 3-курс</small>
+            </span>
+
+            <button id="logout">Шығу</button>
+
+        </div>
+
+    </div>
+</header>
+
+<main id="main">
+
+    <section id="home" class="page">
+
+        <h1>Басты парақ</h1>
+
+        <p class="subtitle">
+            Оқу жоспары және студенттің жеке кабинеті
+        </p>
+
+        <div class="card hero">
+
+            <span class="code">STUDYLINK / PWA</span>
+
+            <h2>Қош келдің!</h2>
+
+            <p>
+                Оқу кестесін қара, тапсырмаларыңды басқар
+                және оқу материалдарын интернетсіз пайдалан.
+            </p>
+
+            <a class="button primary" href="#tasks">
+                Тапсырмаларға өту
+            </a>
+
+            <button id="install">
+                Қосымшаны орнату
+            </button>
+
+            <p id="installInfo" role="status"></p>
+
+        </div>
+
+        <div class="grid three">
+
+            <article class="card">
+                <span class="code">БАРЛЫҒЫ</span>
+                <h2 id="total">0</h2>
+                <a href="#tasks">Тапсырмалар →</a>
+            </article>
+
+            <article class="card">
+                <span class="code">БЕЛСЕНДІ</span>
+                <h2 id="activeCount">0</h2>
+                <a href="#tasks">Белсенді тапсырмалар →</a>
+            </article>
+
+            <article class="card">
+                <span class="code">ОРЫНДАЛҒАН</span>
+                <h2 id="doneCount">0</h2>
+                <a href="#grades">Үлгерім →</a>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <section id="schedule" class="page" hidden>
+
+        <h1>Күн тәртібі</h1>
+
+        <p class="subtitle">
+            Апталық сабақ кестесі
+        </p>
+
+        <div class="card">
+
+            <label for="day">Апта күні</label>
+
+            <select id="day"></select>
+
+            <div id="lessons"></div>
+
+        </div>
+
+    </section>
+
+
+    <section id="grades" class="page" hidden>
+
+        <h1>Үлгерім ведомосі</h1>
+
+        <p class="subtitle">
+            Пәндер бойынша оқу нәтижелері
+        </p>
+
+        <div class="grid three" id="gradeStats"></div>
+
+        <div class="card tablewrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Пән</th>
+                        <th>Балл</th>
+                        <th>Баға</th>
+                    </tr>
+                </thead>
+
+                <tbody id="gradeRows"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <section id="library" class="page" hidden>
+
+        <h1>Оқу қоры</h1>
+
+        <p class="subtitle">
+            Оқу құралдары, оқулықтар және электронды материалдар
+        </p>
+
+        <div class="grid three">
+
+            <article class="card book">
+
+                <span class="code">WEB-101</span>
+
+                <h3>HTML5 және CSS3 негіздері</h3>
+
+                <p>Оқу конспектісі · PDF материал</p>
+
+                <a class="button"
+                   href="materials/html.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Ашу
+                </a>
+
+            </article>
+
+            <article class="card book">
+
+                <span class="code">JS-204</span>
+
+                <h3>JavaScript және PWA негіздері</h3>
+
+                <p>Оқу конспектісі · PDF материал</p>
+
+                <a class="button"
+                   href="materials/js.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Ашу
+                </a>
+
+            </article>
+
+            <article class="card book">
+
+                <span class="code">UI-302</span>
+
+                <h3>Интерфейс дизайны жүйелері</h3>
+
+                <p>Оқу конспектісі · PDF материал</p>
+
+                <a class="button"
+                   href="materials/ui.pdf"
+                   target="_blank"
+                   rel="noopener">
+                    Ашу
+                </a>
+
+            </article>
+
+        </div>
+
+        <div class="grid two">
+
+            <article class="card">
+
+                <h3>Анықтамалық көздер</h3>
+
+                <a class="source"
+                   href="https://developer.mozilla.org/"
+                   target="_blank"
+                   rel="noopener">
+
+                    <span>MDN Web Docs</span>
+
+                    <b>
+                        Веб-стандарттар және Service Worker
+                    </b>
+
+                </a>
+
+                <a class="source"
+                   href="https://web.dev/"
+                   target="_blank"
+                   rel="noopener">
+
+                    <span>web.dev</span>
+
+                    <b>
+                        Кэштеу және орнатылатын қосымшалар
+                    </b>
+
+                </a>
+
+                <a class="source"
+                   href="https://help.figma.com/"
+                   target="_blank"
+                   rel="noopener">
+
+                    <span>Figma Docs</span>
+
+                    <b>Компоненттер және адаптивтілік</b>
+
+                </a>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Офлайн жұмыс мүмкіндігі</h3>
+
+                <p>
+                    Негізгі бет файлдары мен стильдер
+                    браузер кэшінде сақталады.
+                    Интернет байланысы уақытша болмаса да
+                    интерфейс ашылып, тапсырмалар тізімі
+                    жұмыс істейді.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <section id="tasks" class="page" hidden>
+
+        <h1>Тапсырма дәптері</h1>
+
+        <p class="subtitle">
+            Оқу жоспары · тапсырмаларды қосу және бақылау
+        </p>
+
+        <div class="card">
+
+            <form id="taskForm" novalidate>
+
+                <label for="taskInput">
+                    Жаңа тапсырма
+                </label>
+
+                <div class="inputrow">
+
+                    <input
+                        id="taskInput"
+                        placeholder="Тапсырма атауын енгізіңіз"
+                        autocomplete="off"
+                        aria-describedby="error">
+
+                    <button class="primary" type="submit">
+                        + Қосу
+                    </button>
+
+                </div>
+
+                <p id="error" role="alert"></p>
+
+            </form>
+
+            <div class="filters"
+                 aria-label="Тапсырма сүзгілері">
+
+                <button data-filter="all"
+                        aria-pressed="true">
+                    Барлығы
+                </button>
+
+                <button data-filter="active"
+                        aria-pressed="false">
+                    Белсенді
+                </button>
+
+                <button data-filter="done"
+                        aria-pressed="false">
+                    Орындалған
+                </button>
+
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <p id="empty" role="status"></p>
+
+        </div>
+
+    </section>
+
+
+    <section id="login" class="page" hidden>
+
+        <div class="card login">
+
+            <h1>Жеке кабинет</h1>
+
+            <p>STUDYLINK студенттік порталы</p>
+
+            <form id="loginForm">
+
+                <label for="name">Есіміңіз</label>
+
+                <input id="name"
+                       required
+                       maxlength="30"
+                       value="бека">
+
+                <button class="primary">
+                    Кіру
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <p id="storageNotice" role="alert"></p>
+
+</main>
+
+</body>
+</html>
